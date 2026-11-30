@@ -7,6 +7,7 @@ use App\Http\Middleware\RequirePasswordChange;
 use App\Livewire\AccountPage;
 use App\Livewire\CampaignsPage;
 use App\Livewire\DashboardPage;
+use App\Livewire\EntraSetupPage;
 use App\Livewire\GroupsPage;
 use App\Livewire\LoginPage;
 use App\Livewire\ManageTrainingPage;
@@ -50,6 +51,7 @@ Route::middleware(['auth', RequireActiveAccount::class])->group(function () {
         Route::livewire('/training', TrainingPage::class)->name('training');
         Route::livewire('/admin/training', ManageTrainingPage::class)->middleware('can:manage-users')->name('training.manage');
         Route::livewire('/admin/training/reports', TrainingReportPage::class)->middleware('can:manage-users')->name('training.reports');
+        Route::livewire('/admin/entra', EntraSetupPage::class)->middleware('can:manage-users')->name('entra.setup');
         Route::livewire('/admin/groups', GroupsPage::class)->middleware('can:manage-users')->name('groups');
         Route::livewire('/account', AccountPage::class)->name('account');
         Route::livewire('/users', UsersPage::class)->middleware('can:manage-users')->name('users');

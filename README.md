@@ -89,6 +89,8 @@ Depuis le détail d’une campagne de formation, l’administrateur peut envoyer
 
 ### Import CSV et Microsoft Entra
 
+Le **Guide Microsoft Entra** est disponible dans l’administration depuis **Utilisateurs**, **Groupes** ou **Gérer les formations**. Il présente les étapes pour l’annuaire et le SSO, ainsi que l’URI de redirection calculée pour votre instance.
+
 Dans **Utilisateurs → Importer des comptes**, choisissez un CSV UTF-8 contenant les en-têtes `name,email` ou `name;email`. L’import accepte jusqu’à 500 lignes et peut ajouter les comptes au groupe local sélectionné. Il conserve les rôles et les mots de passe des comptes existants.
 
 Pour Microsoft Entra, configurez une inscription d’application dédiée avec les permissions **Application** `User.Read.All` et, pour la synchronisation des groupes, `GroupMember.Read.All`. Accordez le consentement administrateur du tenant si nécessaire. Renseignez `ENTRA_DIRECTORY_TENANT_ID`, `ENTRA_DIRECTORY_CLIENT_ID` et `ENTRA_DIRECTORY_CLIENT_SECRET`. Ces paramètres sont indépendants du SSO et du canal Graph d’envoi.
@@ -96,3 +98,13 @@ Pour Microsoft Entra, configurez une inscription d’application dédiée avec l
 L’import Entra retient les comptes membres actifs et accepte jusqu’à 500 comptes par import. Pour limiter le périmètre, associez l’ID objet d’un groupe Entra à un groupe InboxDrill dans **Groupes**, puis lancez **Synchroniser**. InboxDrill reprend les membres utilisateurs directs et conserve les appartenances ajoutées manuellement.
 
 L’administrateur peut générer un mot de passe temporaire depuis la fiche d’un compte importé et le transmettre par un canal sécurisé. L’utilisateur le remplace à sa première connexion. Il peut ensuite associer son identité SSO dans **Mon compte**.
+
+### Domaine d’expédition des invitations
+
+Pour les invitations de formation internes, configurez une boîte dédiée dans votre domaine d’entreprise vérifié. Avec Microsoft 365, indiquez son adresse dans `GRAPH_SENDER`. Avec un relais SMTP authentifié, indiquez l’adresse approuvée par le relais dans `MAIL_FROM_ADDRESS`. Chaque canal utilise l’identité configurée pour l’instance.
+
+Publiez les enregistrements SPF et DKIM prescrits par le service d’envoi. Configurez DMARC pour le domaine visible dans le champ De et vérifiez qu’au moins un résultat SPF ou DKIM valide est aligné sur ce domaine. Un sous-domaine dédié demande sa propre configuration selon le service.
+
+Envoyez une invitation clairement identifiée à une boîte pilote. Vérifiez les résultats SPF, DKIM et DMARC dans les en-têtes du message, puis consultez le suivi des messages Exchange si la boîte est dans Microsoft 365. Le statut **Accepté par le canal** dans InboxDrill confirme la remise au service d’envoi. Le placement final dépend des règles et filtres appliqués par la messagerie destinataire.
+
+[Authentification du courrier Microsoft 365](https://learn.microsoft.com/defender-office-365/email-authentication-about) · [Suivi des messages Exchange Online](https://learn.microsoft.com/exchange/monitoring/trace-an-email-message/message-trace-modern-eac)

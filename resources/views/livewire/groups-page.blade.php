@@ -1,6 +1,9 @@
 <div>
     <x-ui.heading :title="__('training.groups')" :description="__('training.groups_intro')" icon="users-three">
-        <x-ui.button icon="plus" wire:click="edit">{{ __('training.new_group') }}</x-ui.button>
+        <div class="flex flex-wrap gap-2">
+            <x-ui.button variant="secondary" icon="windows-logo" :href="route('entra.setup')" wire:navigate>{{ __('entra.guide') }}</x-ui.button>
+            <x-ui.button icon="plus" wire:click="edit">{{ __('training.new_group') }}</x-ui.button>
+        </div>
     </x-ui.heading>
     @if(session('status'))<x-ui.notice class="mb-5">{{ session('status') }}</x-ui.notice>@endif
     @error('sync')<x-ui.notice error class="mb-5">{{ $message }}</x-ui.notice>@enderror

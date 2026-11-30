@@ -17,7 +17,7 @@
     @class(['grid grid-flow-col auto-cols-[minmax(4rem,1fr)] gap-1 overflow-x-auto' => $mobile, 'space-y-1.5' => !$mobile])>
     @foreach ($sections as $section => [$icon, $label, $shortLabel, $gate])
         @continue(($gate && Gate::denies($gate)) || ($mobile && !$shortLabel))
-        @php($active = request()->routeIs($section) || ($section === 'training.manage' && request()->routeIs('training.reports')))
+        @php($active = request()->routeIs($section) || ($section === 'training.manage' && request()->routeIs('training.reports', 'entra.setup')))
         <a href="{{ route($section) }}" wire:navigate @if($active) aria-current="page" @endif
             @class([
                 'flex min-w-0 items-center rounded-xl font-bold transition-colors',

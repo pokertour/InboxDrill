@@ -1,6 +1,7 @@
 <div>
     <x-ui.heading :title="__('training.manage')" :description="__('training.manage_intro')" icon="files">
         <div class="flex flex-wrap gap-2">
+            <x-ui.button variant="secondary" :href="route('entra.setup')" wire:navigate>{{ __('entra.guide') }}</x-ui.button>
             <x-ui.button variant="secondary" :href="route('users')" wire:navigate>{{ __('app.users') }}</x-ui.button>
             <x-ui.button variant="secondary" :href="route('groups')" wire:navigate>{{ __('training.groups') }}</x-ui.button>
             <x-ui.button variant="secondary" :href="route('training.reports')" wire:navigate>{{ __('training.reports') }}</x-ui.button>

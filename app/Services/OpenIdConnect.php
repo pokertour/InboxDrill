@@ -89,7 +89,7 @@ class OpenIdConnect
         return hash('sha256', json_encode([$claims->iss, $clientId, $claims->sub], JSON_THROW_ON_ERROR));
     }
 
-    private function callbackUrl(string $provider): string
+    public function callbackUrl(string $provider): string
     {
         return rtrim(config('app.url'), '/').route('sso.callback', $provider, absolute: false);
     }

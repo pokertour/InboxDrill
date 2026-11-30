@@ -1,6 +1,7 @@
 <div>
     <x-ui.heading :title="__('app.users')" :description="__('app.users_intro')" icon="users-three">
         <div class="flex flex-wrap gap-2">
+            <x-ui.button variant="secondary" icon="windows-logo" :href="route('entra.setup')" wire:navigate>{{ __('entra.guide') }}</x-ui.button>
             <x-ui.button variant="secondary" icon="file-text" wire:click="openImport">{{ __('training.import') }}</x-ui.button>
             <x-ui.button icon="user-plus" wire:click="create">{{ __('app.new_user') }}</x-ui.button>
         </div>
