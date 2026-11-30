@@ -4,44 +4,61 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="same-origin">
+    <meta name="theme-color" content="#f5f6fb">
     <title>{{ $title ?? 'InboxDrill' }}</title>
     @vite('resources/css/app.css')
     @livewireStyles
 </head>
 <body class="min-h-screen bg-paper font-sans text-ink antialiased">
-    <div class="mx-auto grid min-h-screen max-w-[1600px] md:grid-cols-[15rem_minmax(0,1fr)]">
-        <aside class="border-b border-edge bg-white px-5 py-5 md:sticky md:top-0 md:flex md:h-screen md:flex-col md:border-r md:border-b-0 md:px-6 md:py-8">
-            <a href="{{ route('dashboard') }}" wire:navigate class="inline-block"><x-ui.brand /></a>
-            <nav aria-label="{{ __('app.navigation') }}" class="mt-5 flex flex-wrap gap-1 md:mt-11 md:flex-col md:gap-2">
-                @foreach (['dashboard', 'templates', 'campaigns', 'account', 'users'] as $section)
-                    @if ($section !== 'users' || Gate::allows('manage-users'))
-                        <a href="{{ route($section) }}" wire:navigate
-                            @if (request()->routeIs($section)) aria-current="page" @endif
-                            @class(['rounded-lg px-3 py-2.5 text-sm font-semibold', 'bg-red-50 text-brand-dark' => request()->routeIs($section), 'text-muted hover:bg-paper hover:text-ink' => !request()->routeIs($section)])>
-                            {{ __('app.'.$section) }}
-                        </a>
-                    @endif
-                @endforeach
-            </nav>
-            <div class="mt-4 flex items-center gap-3 border-t border-edge pt-4 md:mt-auto md:flex-wrap">
-                <div class="min-w-0 flex-1">
-                    <p class="truncate text-sm font-semibold">{{ auth()->user()->name }}</p>
-                    <p class="text-sm text-muted">{{ __('app.role_'.auth()->user()->role->value) }}</p>
+    <div class="grid min-h-screen lg:grid-cols-[15.5rem_minmax(0,1fr)]">
+        <aside class="sticky top-0 hidden h-dvh flex-col overflow-y-auto border-r border-white/5 bg-sidebar px-4 py-5 lg:flex xl:px-5">
+            <a href="{{ route('dashboard') }}" wire:navigate class="mb-9 inline-flex self-start rounded-xl px-2 py-2 focus-visible:outline-indigo-300">
+                <x-ui.brand dark />
+            </a>
+            <x-ui.navigation />
+            <div class="mt-auto pt-8">
+                <div class="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/6 p-3">
+                    <div class="grid size-9 shrink-0 place-items-center rounded-xl bg-indigo-300/20 font-extrabold text-indigo-100" aria-hidden="true">
+                        {{ str(auth()->user()->name)->substr(0, 1)->upper() }}
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p class="truncate text-sm font-bold text-white" title="{{ auth()->user()->name }}">{{ auth()->user()->name }}</p>
+                        <p class="truncate text-xs font-medium text-indigo-200/75">{{ __('app.role_'.auth()->user()->role->value) }}</p>
+                    </div>
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit" title="{{ __('app.logout') }}" aria-label="{{ __('app.logout') }}" class="grid size-8 cursor-pointer place-items-center rounded-lg text-xl text-indigo-200 hover:bg-white/10 hover:text-white focus-visible:outline-indigo-300">
+                            <x-ui.icon name="sign-out" />
+                        </button>
+                    </form>
                 </div>
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button class="cursor-pointer text-sm font-semibold text-brand-dark hover:underline">{{ __('app.logout') }}</button>
-                </form>
             </div>
         </aside>
         <div class="min-w-0">
-            <header class="flex items-center justify-between gap-4 border-b border-edge px-5 py-4 sm:px-8 xl:px-12">
-                <p class="text-sm font-semibold text-muted">{{ __('app.workspace') }}</p>
-                <x-ui.languages />
+            <header class="sticky top-0 z-20 border-b border-edge bg-white/95 backdrop-blur-xl">
+                <div class="mx-auto flex min-h-16 max-w-[96rem] items-center justify-between gap-4 px-4 sm:px-7 xl:px-10">
+                    <a href="{{ route('dashboard') }}" wire:navigate class="rounded-xl lg:hidden"><x-ui.brand /></a>
+                    <p class="hidden items-center gap-2.5 text-sm font-bold text-muted lg:flex">
+                        <x-ui.icon name="circles-four" class="text-xl text-brand" />
+                        {{ __('app.workspace') }}
+                    </p>
+                    <div class="flex items-center gap-2">
+                        <x-ui.languages />
+                        <form action="{{ route('logout') }}" method="POST" class="lg:hidden">
+                            @csrf
+                            <button type="submit" aria-label="{{ __('app.logout') }}" class="grid size-10 place-items-center rounded-xl border border-edge text-xl text-muted hover:bg-paper">
+                                <x-ui.icon name="sign-out" />
+                            </button>
+                        </form>
+                    </div>
+                </div>
             </header>
-            <main class="mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:py-10 xl:px-12">
+            <main class="mx-auto max-w-[96rem] px-4 pt-6 pb-28 sm:px-7 sm:pt-8 lg:pb-10 xl:px-10">
                 {{ $slot }}
             </main>
+            <div class="fixed inset-x-0 bottom-0 z-20 border-t border-edge bg-white/95 px-2 pt-1.5 pb-[max(.375rem,env(safe-area-inset-bottom))] shadow-[0_-6px_24px_#1721430a] backdrop-blur-xl sm:px-6 lg:hidden">
+                <x-ui.navigation mobile />
+            </div>
         </div>
     </div>
     @livewireScripts

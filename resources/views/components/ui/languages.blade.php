@@ -1,9 +1,8 @@
-<div aria-label="{{ __('app.language') }}" class="flex items-center gap-1 rounded-lg border border-edge bg-white p-1 text-sm font-semibold">
+<div aria-label="{{ __('app.language') }}" class="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-edge bg-paper p-1 text-xs font-extrabold">
     @foreach (['fr', 'en'] as $language)
-        <a href="{{ route('language', $language) }}"
-            hreflang="{{ $language }}"
+        <a href="{{ route('language', $language) }}" hreflang="{{ $language }}"
             @if (app()->isLocale($language)) aria-current="true" @endif
-            @class(['rounded-md px-2 py-1', 'bg-ink text-white' => app()->isLocale($language), 'text-muted hover:bg-paper' => !app()->isLocale($language)])>
+            @class(['rounded-full px-2.5 py-1.5 transition-colors', 'bg-white text-brand shadow-xs' => app()->isLocale($language), 'text-muted hover:text-ink' => !app()->isLocale($language)])>
             {{ strtoupper($language) }}
         </a>
     @endforeach

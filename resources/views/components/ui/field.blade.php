@@ -2,22 +2,24 @@
 
 @php
     $fieldId = $id ?? $name;
-    $classes = 'w-full rounded-lg border border-edge bg-white px-3 py-2.5 text-base text-ink outline-none focus:border-brand focus:ring-1 focus:ring-brand disabled:bg-paper';
+    $invalid = $errors->has($name);
+    $describedBy = trim($attributes->get('aria-describedby', '').($invalid ? ' '.$fieldId.'-error' : ''));
+    $classes = 'w-full rounded-xl border bg-paper/70 px-3.5 py-2.5 text-base font-semibold text-ink outline-none transition-colors placeholder:text-muted/80 focus:border-brand focus:bg-white focus:ring-3 focus:ring-brand/12 disabled:opacity-60';
+    $inputAttributes = $attributes->except(['aria-describedby'])->class([$classes, 'border-rose-400' => $invalid, 'border-edge' => !$invalid])
+        ->merge(['aria-describedby' => $describedBy ?: null, 'aria-invalid' => $invalid ? 'true' : null]);
 @endphp
 
-<div class="space-y-1.5">
-    <label for="{{ $fieldId }}" class="block text-sm font-semibold">{{ $label }}</label>
+<div class="min-w-0 space-y-1.5">
+    <label for="{{ $fieldId }}" class="block text-sm font-extrabold">{{ $label }}</label>
     @if ($type === 'textarea')
-        <textarea id="{{ $fieldId }}" name="{{ $name }}" rows="{{ $rows }}" @error($name) aria-invalid="true" aria-describedby="{{ $fieldId }}-error" @enderror {{ $attributes->class([$classes]) }}></textarea>
+        <textarea id="{{ $fieldId }}" name="{{ $name }}" rows="{{ $rows }}" {{ $inputAttributes->class('block resize-y') }}></textarea>
     @elseif ($type === 'select')
         <div class="relative">
-            <select id="{{ $fieldId }}" name="{{ $name }}" @error($name) aria-invalid="true" aria-describedby="{{ $fieldId }}-error" @enderror {{ $attributes->class([$classes, 'appearance-none pr-10']) }}>
-                {{ $slot }}
-            </select>
-            <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-4 grid place-items-center">⌄</span>
+            <select id="{{ $fieldId }}" name="{{ $name }}" {{ $inputAttributes->class('min-h-11 appearance-none pr-10') }}>{{ $slot }}</select>
+            <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-4 grid place-items-center text-muted"><x-ui.icon name="caret-down" /></span>
         </div>
     @else
-        <input id="{{ $fieldId }}" name="{{ $name }}" type="{{ $type }}" @error($name) aria-invalid="true" aria-describedby="{{ $fieldId }}-error" @enderror {{ $attributes->class([$classes]) }}>
+        <input id="{{ $fieldId }}" name="{{ $name }}" type="{{ $type }}" {{ $inputAttributes->class('min-h-11') }}>
     @endif
-    @error($name)<p id="{{ $fieldId }}-error" class="text-sm text-red-800" role="alert">{{ $message }}</p>@enderror
+    @error($name)<p id="{{ $fieldId }}-error" class="text-sm font-semibold text-rose-800" role="alert">{{ $message }}</p>@enderror
 </div>

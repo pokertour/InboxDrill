@@ -1,6 +1,18 @@
 <?php
 
 return [
+    'pagination' => 'Pagination',
+    'page_of' => 'Page :page of :total',
+    'previous_page' => 'Previous',
+    'next_page' => 'Next',
+    'nav_dashboard' => 'Home',
+    'nav_users' => 'Users',
+    'nav_account' => 'Account',
+    'auth_tagline' => 'Bring team communications together.',
+    'auth_description' => 'Create reusable templates and follow each campaign from draft through delivery.',
+    'account_intro' => 'Manage your profile and sign-in options.',
+    'profile' => 'Profile',
+    'ai_assistant' => 'AI assistant',
     'language' => 'Language',
     'navigation' => 'Primary navigation',
     'workspace' => 'Workspace',

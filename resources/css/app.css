@@ -1,13 +1,78 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/manrope';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
 @theme {
-    --color-paper: #f7f7f2;
-    --color-ink: #202725;
-    --color-brand: #ad392c;
-    --color-brand-dark: #8f2b20;
-    --color-edge: #e3e5dc;
-    --color-muted: #5e6962;
-    --font-sans: ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+    --color-paper: #f5f6fb;
+    --color-ink: #17182f;
+    --color-muted: #585d77;
+    --color-edge: #e3e5f0;
+    --color-brand: #4f3bd1;
+    --color-brand-dark: #3927ad;
+    --color-brand-soft: #efedff;
+    --color-sidebar: #12132b;
+    --color-hero: #191938;
+    --shadow-panel: 0 1px 2px #17214308, 0 9px 32px #17214306;
+    --shadow-dialog: 0 24px 90px #0c0d2b35;
 }
+
+@layer base {
+    :focus-visible {
+        @apply outline-2 outline-offset-4 outline-brand;
+    }
+
+    ::selection {
+        @apply bg-indigo-200 text-ink;
+    }
+}
+
+/* Phosphor glyphs, distributed under the package’s MIT license. */
+@font-face {
+    font-family: Phosphor;
+    src: url('@phosphor-icons/web/regular/Phosphor.woff2') format('woff2');
+    font-display: block;
+}
+
+.ph {
+    display: inline-block;
+    font: normal 1em/1 Phosphor;
+}
+
+.ph-caret-down::before { content: "\e136"; }
+.ph-check::before { content: "\e182"; }
+.ph-check-circle::before { content: "\e184"; }
+.ph-circles-four::before { content: "\e190"; }
+.ph-clock::before { content: "\e19a"; }
+.ph-clock-counter-clockwise::before { content: "\e1a0"; }
+.ph-envelope-simple::before { content: "\e218"; }
+.ph-eye::before { content: "\e220"; }
+.ph-file-text::before { content: "\e23a"; }
+.ph-files::before { content: "\e710"; }
+.ph-floppy-disk::before { content: "\e248"; }
+.ph-identification-card::before { content: "\e2c8"; }
+.ph-link-simple::before { content: "\e2e6"; }
+.ph-lock-key::before { content: "\e2fe"; }
+.ph-microsoft-outlook-logo::before { content: "\eb70"; }
+.ph-minus-circle::before { content: "\e32c"; }
+.ph-note-pencil::before { content: "\e34c"; }
+.ph-paper-plane-tilt::before { content: "\e398"; }
+.ph-pencil-simple::before { content: "\e3b4"; }
+.ph-plug::before { content: "\e946"; }
+.ph-plugs-connected::before { content: "\eb5a"; }
+.ph-plus::before { content: "\e3d4"; }
+.ph-shield-check::before { content: "\e40c"; }
+.ph-sign-in::before { content: "\e428"; }
+.ph-sign-out::before { content: "\e42a"; }
+.ph-sparkle::before { content: "\e6a2"; }
+.ph-squares-four::before { content: "\e464"; }
+.ph-trash::before { content: "\e4a6"; }
+.ph-user-circle::before { content: "\e4c4"; }
+.ph-user-plus::before { content: "\e4d0"; }
+.ph-users-three::before { content: "\e68e"; }
+.ph-warning::before { content: "\e4e0"; }
+.ph-warning-circle::before { content: "\e4e2"; }
+.ph-windows-logo::before { content: "\e692"; }
+.ph-x::before { content: "\e4f6"; }
+.ph-x-circle::before { content: "\e4f8"; }

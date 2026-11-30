@@ -1,6 +1,18 @@
 <?php
 
 return [
+    'pagination' => 'Pagination',
+    'page_of' => 'Page :page sur :total',
+    'previous_page' => 'Précédente',
+    'next_page' => 'Suivante',
+    'nav_dashboard' => 'Accueil',
+    'nav_users' => 'Équipe',
+    'nav_account' => 'Compte',
+    'auth_tagline' => 'Centralisez vos communications internes.',
+    'auth_description' => 'Créez des modèles réutilisables et suivez chaque campagne, du brouillon à l’envoi.',
+    'account_intro' => 'Gérez votre profil et vos options de connexion.',
+    'profile' => 'Profil',
+    'ai_assistant' => 'Assistant IA',
     'language' => 'Langue',
     'navigation' => 'Navigation principale',
     'workspace' => 'Espace de travail',
