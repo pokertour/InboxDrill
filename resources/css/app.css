@@ -2,6 +2,7 @@
 @import '@fontsource-variable/manrope';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source not '../../website';
 
 @theme {
     --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;

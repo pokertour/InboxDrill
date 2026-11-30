@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#12132b">
+    <meta name="description" content="InboxDrill, plateforme auto-hébergée de sensibilisation au phishing. Attribuez des exercices à vos équipes et suivez leur progression.">
+    <meta property="og:title" content="InboxDrill · Sensibilisation au phishing">
+    <meta property="og:description" content="Des exercices à attribuer, des résultats à suivre et une instance à héberger chez vous.">
+    <meta property="og:image" content="https://pokertour.github.io/InboxDrill/assets/dashboard.webp">
+    <meta property="og:url" content="https://pokertour.github.io/InboxDrill/">
+    <meta property="og:type" content="website">
+    <title>InboxDrill · Sensibilisation au phishing</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="bg-night text-white">
+        <div class="container-page nav-shell">
+            <a class="wordmark" href="./" aria-label="Accueil InboxDrill"><span class="logo-mark" aria-hidden="true">iD</span>InboxDrill</a>
+            <a class="nav-repo nav-repo-mobile" href="https://github.com/pokertour/InboxDrill">GitHub</a>
+            <nav class="nav-links" aria-label="Navigation principale">
+                <a href="#fonctionnalites">Fonctionnalités</a>
+                <a href="#apercu">Aperçu</a>
+                <a href="#installer">Installation</a>
+                <a class="nav-repo nav-repo-desktop" href="https://github.com/pokertour/InboxDrill">GitHub</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenu">
+        <section class="hero">
+            <div class="container-page hero-grid">
+                <div class="hero-copy">
+                    <p class="hero-label">Sensibilisation au phishing</p>
+                    <h1>Les bons réflexes <span>s’apprennent.</span></h1>
+                    <p class="hero-description">Attribuez des exercices à vos équipes, invitez-les à se former et suivez leur progression depuis votre propre instance.</p>
+                    <div class="flex flex-wrap gap-3">
+                        <a class="button button-light" href="#installer">Installer InboxDrill</a>
+                        <a class="button button-outline" href="#apercu">Voir l’interface</a>
+                    </div>
+                    <p class="hero-meta">Auto-hébergé avec Docker <span aria-hidden="true">·</span> Interface FR / EN</p>
+                </div>
+                <figure class="hero-shot">
+                    <div class="shot-caption">
+                        <span class="shot-dot" aria-hidden="true"></span>
+                        Tableau de bord administrateur
+                    </div>
+                    <a href="./assets/dashboard.webp" aria-label="Agrandir la capture du tableau de bord">
+                        <img src="./assets/dashboard.webp" width="1440" height="1024" fetchpriority="high" alt="Tableau de bord InboxDrill avec les campagnes récentes et les canaux d’envoi">
+                    </a>
+                </figure>
+            </div>
+        </section>
+
+        <section id="fonctionnalites" class="container-page section-space">
+            <div class="section-intro">
+                <h2>De l’attribution au corrigé</h2>
+                <p>Un espace pour organiser la formation côté administration, un autre pour apprendre à son rythme.</p>
+            </div>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <span class="feature-icon tint-purple" aria-hidden="true"><i class="ph ph-files"></i></span>
+                    <h3>Choisir un exercice</h3>
+                    <p>Partez de 12 modules FR/EN sur Microsoft 365, Google Workspace, GitHub, GitLab, le MFA et les codes QR. Créez aussi vos propres quiz avec corrigé.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon tint-blue" aria-hidden="true"><i class="ph ph-users-three"></i></span>
+                    <h3>Former les bonnes équipes</h3>
+                    <p>Importez les comptes par CSV ou Microsoft Entra. Attribuez une formation à plusieurs groupes, puis envoyez une invitation via SMTP ou Microsoft Graph.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon tint-green" aria-hidden="true"><i class="ph ph-chart-bar"></i></span>
+                    <h3>Mesurer la progression</h3>
+                    <p>L’apprenant consulte ses résultats. L’administrateur suit les exercices commencés et terminés, ainsi que les bonnes réponses, par campagne, formation, groupe ou utilisateur.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="apercu" class="preview-section section-space">
+            <div class="container-page">
+                <div class="section-intro">
+                    <h2>Un espace pour chaque rôle</h2>
+                    <p>L’apprenant ouvre ses exercices et reçoit un corrigé après chaque réponse. L’équipe d’administration gère les accès, les groupes et les campagnes.</p>
+                </div>
+                <div class="preview-grid">
+                    <figure class="preview-card">
+                        <figcaption><strong>Mes formations</strong><span>Vue apprenant</span></figcaption>
+                        <a href="./assets/learner.webp" aria-label="Agrandir la capture de l’espace Mes formations">
+                            <img src="./assets/learner.webp" width="1200" height="760" loading="lazy" alt="Espace apprenant avec trois exercices attribués et ses résultats personnels">
+                        </a>
+                    </figure>
+                    <figure class="preview-card mobile-card">
+                        <figcaption><strong>Tableau de bord</strong><span>Vue mobile</span></figcaption>
+                        <a href="./assets/mobile.webp" aria-label="Agrandir la capture du tableau de bord sur téléphone">
+                            <img src="./assets/mobile.webp" width="390" height="844" loading="lazy" alt="Tableau de bord InboxDrill sur téléphone avec navigation en bas de l’écran">
+                        </a>
+                    </figure>
+                </div>
+                <p class="mt-4 text-sm text-muted">Captures réalisées avec des données fictives.</p>
+            </div>
+        </section>
+
+        <section id="installer" class="container-page section-space">
+            <div class="install-grid">
+                <div class="install-copy">
+                    <h2>Déployer avec Docker</h2>
+                    <p>L’image est publiée sur GHCR. Docker Compose démarre l’application et son worker, avec une base SQLite persistante par défaut.</p>
+                    <a class="button button-light" href="https://github.com/pokertour/InboxDrill#d%C3%A9marrage-rapide">Suivre le démarrage rapide</a>
+                </div>
+                <div class="install-code">
+                    <p class="code-label">Installation locale</p>
+                    <pre tabindex="0"><code>git clone https://github.com/pokertour/InboxDrill.git
+cd InboxDrill
+cp .env.example .env
+# Renseigner APP_KEY et APP_URL dans .env
+docker compose pull
+docker compose up -d --wait
+docker compose logs init</code></pre>
+                    <p>Le guide détaille la clé d’application, l’accès administrateur et les paramètres HTTPS.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="container-page pb-16 sm:pb-22" aria-labelledby="configurer">
+            <div class="section-intro">
+                <h2 id="configurer">Relier vos services</h2>
+                <p>Configurez chaque intégration selon les services utilisés par votre équipe.</p>
+            </div>
+            <div class="guide-grid">
+                <a href="https://github.com/pokertour/InboxDrill/blob/main/docs/configuration.md#sso-microsoft-entra-id-ou-openid-connect">
+                    <strong>Connexion SSO</strong><span>Microsoft Entra ID ou OpenID Connect</span>
+                </a>
+                <a href="https://github.com/pokertour/InboxDrill/blob/main/docs/configuration.md#import-csv-et-microsoft-entra">
+                    <strong>Compte et annuaire</strong><span>Import CSV, comptes Entra et groupes</span>
+                </a>
+                <a href="https://github.com/pokertour/InboxDrill/blob/main/docs/configuration.md#canaux-denvoi">
+                    <strong>Envoi des invitations</strong><span>SMTP, Microsoft Graph et domaine d’expédition</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-night text-white">
+        <div class="container-page footer-shell">
+            <a class="wordmark" href="./"><span class="logo-mark" aria-hidden="true">iD</span>InboxDrill</a>
+            <nav aria-label="Liens du projet">
+                <a href="https://github.com/pokertour/InboxDrill">Dépôt GitHub</a>
+                <a href="https://github.com/pokertour/InboxDrill/issues">Signaler un problème</a>
+                <a href="https://github.com/pokertour/InboxDrill/pkgs/container/inboxdrill">Image Docker</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

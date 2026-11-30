@@ -4,7 +4,8 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "dev": "vite",
+        "build:pages": "vite build --config vite.pages.config.js"
     },
     "devDependencies": {
         "@fontsource-variable/manrope": "^5.3.0",
