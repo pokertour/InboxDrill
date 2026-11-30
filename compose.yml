@@ -1,0 +1,45 @@
+x-app: &app
+  image: ${INBOXDRILL_IMAGE:-ghcr.io/pokertour/inboxdrill:latest}
+  env_file: .env
+  environment:
+    APP_ENV: production
+    APP_DEBUG: "false"
+    LOG_CHANNEL: stderr
+    DB_DATABASE: ${DB_DATABASE:-/var/lib/inboxdrill/inboxdrill.sqlite}
+    SESSION_SECURE_COOKIE: ${SESSION_SECURE_COOKIE:-true}
+  volumes:
+    - inboxdrill-data:/var/lib/inboxdrill
+
+services:
+  init:
+    <<: *app
+    command: init
+    restart: "no"
+
+  web:
+    <<: *app
+    command: web
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    ports:
+      - "${INBOXDRILL_BIND:-127.0.0.1:8080}:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-Y", "off", "-qO", "/dev/null", "http://127.0.0.1:8080/up"]
+      interval: 15s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    restart: unless-stopped
+
+  worker:
+    <<: *app
+    command: worker
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    stop_grace_period: 60s
+    restart: unless-stopped
+
+volumes:
+  inboxdrill-data:

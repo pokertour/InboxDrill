@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@theme {
+    --color-paper: #f7f7f2;
+    --color-ink: #202725;
+    --color-brand: #ad392c;
+    --color-brand-dark: #8f2b20;
+    --color-edge: #e3e5dc;
+    --color-muted: #5e6962;
+    --font-sans: ui-sans-serif, system-ui, sans-serif;
+}
