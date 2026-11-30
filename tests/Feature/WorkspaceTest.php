@@ -113,6 +113,11 @@ class WorkspaceTest extends TestCase
         $this->assertSame(1, $campaign->recipients()->where('status', 'accepted')->count());
     }
 
+    public function test_health_endpoint_returns_json_without_a_session(): void
+    {
+        $this->get('/up')->assertOk()->assertExactJson(['status' => 'up']);
+    }
+
     public function test_language_switch_persists_for_navigation(): void
     {
         $this->from('/login')->get('/language/fr')->assertRedirect('/login');
