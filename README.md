@@ -2,33 +2,35 @@
 
 # InboxDrill
 
-**Des exercices de sensibilisation au phishing pour vos équipes.**
+**Phishing-awareness training for your team.**
 
-Créez des formations, attribuez-les à vos groupes et suivez leur progression dans une instance auto-hébergée.
+Build exercises, assign them to groups, and track progress on your own instance.
 
-[![Tests et image Docker](https://github.com/pokertour/InboxDrill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pokertour/InboxDrill/actions/workflows/ci.yml)
+[![Tests and Docker image](https://github.com/pokertour/InboxDrill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pokertour/InboxDrill/actions/workflows/ci.yml)
 
-[**Voir le site**](https://pokertour.github.io/InboxDrill/) · [**Installer**](#démarrage-rapide) · [**Configurer**](docs/configuration.md) · [**Image Docker**](https://github.com/pokertour/InboxDrill/pkgs/container/inboxdrill)
+[**Website**](https://pokertour.github.io/InboxDrill/) · [**Quick start**](#quick-start) · [**Configuration**](docs/configuration.md) · [**Docker image**](https://github.com/pokertour/InboxDrill/pkgs/container/inboxdrill)
 
-<img src="website/public/assets/dashboard.webp" width="1000" alt="Tableau de bord InboxDrill avec des données fictives, les campagnes récentes et les canaux d’envoi">
+<img src="website/public/assets/dashboard.webp" width="1000" alt="InboxDrill dashboard with sample campaigns and delivery channels">
 
 </div>
 
-## Ce que permet InboxDrill
+## What you can do with InboxDrill
 
-| Fonction | Dans InboxDrill |
+| Feature | In InboxDrill |
 | --- | --- |
-| **Former** | 12 modules FR/EN sur Microsoft 365, Google Workspace, GitHub, GitLab, le MFA et les codes QR. Création de quiz avec trois réponses et un corrigé. |
-| **Attribuer** | Import CSV ou Microsoft Entra, groupes locaux ou synchronisés. Une formation peut cibler plusieurs groupes en dédupliquant leurs membres. |
-| **Inviter** | Invitations explicites vers l’espace authentifié **Mes formations**, envoyées via SMTP ou Microsoft Graph. |
-| **Suivre** | Progression personnelle côté apprenant. Exercices commencés, réponses validées et bonnes réponses par campagne, formation, groupe et utilisateur côté administration. |
-| **Rédiger** | Modèles de courriel en texte brut, avec génération de brouillon OpenAI en option. Campagnes d’envoi jusqu’à 500 adresses uniques. |
+| **Build training** | Start with 12 French and English modules covering Microsoft 365, Google Workspace, GitHub, GitLab, MFA, and QR codes. Create your own quizzes with three answer choices and an explanation. |
+| **Assign exercises** | Import accounts from a CSV file or Microsoft Entra. Create local or synchronized groups and assign training across groups. Each learner receives one assignment per campaign, even when they belong to multiple selected groups. |
+| **Invite learners** | Send clearly labeled invitations via SMTP or Microsoft Graph, with a link to the signed-in **My training** workspace. |
+| **Track progress** | Learners see their own results. Administrators can review exercises opened, answers submitted, and correct answers by campaign, module, group, or user. |
+| **Write emails** | Create plain-text templates and optionally draft them with OpenAI. Email campaigns support up to 500 unique addresses. |
 
-L’interface est responsive et disponible en français et en anglais. Elle utilise Laravel 13, PHP 8.5, Livewire 4 et Tailwind CSS 4.
+The responsive interface is available in English and French. InboxDrill runs on Laravel 13, PHP 8.5, Livewire 4, and Tailwind CSS 4.
 
-## Démarrage rapide
+<a name="démarrage-rapide"></a>
 
-Il faut Docker et Docker Compose sur le serveur. Pour un essai local, clonez le dépôt et préparez le fichier d’environnement.
+## Quick start
+
+Install Docker and Docker Compose on the host. For a local trial, clone the repository and prepare your environment file.
 
 ```sh
 git clone https://github.com/pokertour/InboxDrill.git
@@ -37,7 +39,7 @@ cp .env.example .env
 printf 'base64:%s\n' "$(openssl rand -base64 32)"
 ```
 
-Copiez la valeur générée dans `APP_KEY`. Pour un essai en HTTP sur la même machine, définissez également les valeurs suivantes dans `.env`.
+Copy the generated value into `APP_KEY`. For a local HTTP trial on the same machine, set these values in `.env`.
 
 ```dotenv
 APP_URL=http://localhost:8080
@@ -51,30 +53,32 @@ docker compose up -d --wait
 docker compose logs init
 ```
 
-Ouvrez [localhost:8080](http://localhost:8080). Le service `init` applique les migrations et affiche dans ses logs le mot de passe temporaire du premier administrateur. La première connexion impose son remplacement.
+Open [localhost:8080](http://localhost:8080). The `init` service runs migrations and logs the first administrator’s temporary password. The administrator must change it at first sign-in.
 
-En production, utilisez une URL HTTPS via un proxy inverse, conservez `SESSION_SECURE_COOKIE=true` et sauvegardez le volume de données et `APP_KEY`. Les réglages de sécurité, les mises à jour et PostgreSQL sont détaillés dans le guide. [Configuration du déploiement](docs/configuration.md#déploiement)
+In production, serve InboxDrill over HTTPS through a reverse proxy, keep `SESSION_SECURE_COOKIE=true`, and back up the data volume and `APP_KEY`. See the guide for deployment settings, upgrades, and PostgreSQL. [Deployment configuration](docs/configuration.md#deployment)
 
-## Comptes et rôles
+## Accounts and roles
 
-| Rôle | Accès |
+| Role | Access |
 | --- | --- |
-| **Apprenant** | Exercices attribués, progression personnelle et compte. |
-| **Lecteur** | Consultation du tableau de bord, des modèles et des campagnes. |
-| **Éditeur** | Gestion des modèles et des campagnes de courriel, y compris le lancement. |
-| **Administrateur** | Comptes, rôles, groupes, formations et rapports de formation. |
+| **Learner** | Assigned exercises, personal progress, and account settings. |
+| **Viewer** | Read-only access to the dashboard, templates, and campaigns. |
+| **Editor** | Manage templates and email campaigns, including launching campaigns. |
+| **Administrator** | Manage accounts, roles, groups, training, and training reports. |
 
-Pour lancer une formation, créez un groupe dans **Groupes**, attribuez un module depuis **Gérer les formations**, puis ouvrez la campagne dans **Rapports de formation** pour envoyer les invitations. L’ouverture correspond à l’ouverture explicite d’un exercice par l’apprenant dans InboxDrill.
+To start a training campaign, create a group in **Groups**, assign a module in **Manage training**, and open its campaign in **Training reports** to send invitations. An exercise is marked as opened when the learner explicitly opens it in InboxDrill.
+
+<a name="import-csv-et-microsoft-entra"></a>
 
 ## Configuration
 
-- Le guide intégré **Microsoft Entra** détaille dans l’administration les inscriptions d’application pour le SSO et l’annuaire. [Import CSV et Microsoft Entra](docs/configuration.md#import-csv-et-microsoft-entra) · [SSO Entra ou OpenID Connect](docs/configuration.md#sso-microsoft-entra-id-ou-openid-connect)
-- SMTP et Microsoft Graph se configurent indépendamment, avec une adresse d’expédition autorisée pour chaque canal activé. [Canaux d’envoi](docs/configuration.md#canaux-denvoi)
-- La génération de brouillons se configure avec une clé OpenAI et reste facultative. [Modèles et génération assistée](docs/configuration.md#modèles-et-génération-assistée)
+- The built-in **Microsoft Entra guide** explains how to register separate applications for SSO and directory import. [CSV and Microsoft Entra import](docs/configuration.md#csv-and-microsoft-entra-import) · [Microsoft Entra or OpenID Connect SSO](docs/configuration.md#microsoft-entra-id-or-openid-connect-sso)
+- Set up SMTP and Microsoft Graph independently, with an authorized sender address for each enabled channel. [Delivery channels](docs/configuration.md#delivery-channels)
+- AI-assisted drafting is optional and uses an OpenAI API key. [Templates and assisted drafting](docs/configuration.md#templates-and-assisted-drafting)
 
-## Développer
+## Development
 
-Installez PHP 8.5, Composer, Node.js 24 et SQLite.
+Install PHP 8.5, Composer, Node.js 24, and SQLite.
 
 ```sh
 composer install
@@ -93,4 +97,4 @@ php artisan test
 vendor/bin/pint --test
 ```
 
-La vitrine GitHub Pages se trouve dans [`website/`](website/). Construisez-la avec `npm run build:pages`. Le workflow [GitHub Pages](.github/workflows/pages.yml) publie les changements de la vitrine depuis `main`. Pour activer la publication sur un nouveau dépôt, choisissez **GitHub Actions** dans **Settings → Pages → Source**.
+The GitHub Pages site lives in [`website/`](website/). Build it with `npm run build:pages`. The [GitHub Pages workflow](.github/workflows/pages.yml) publishes site changes from `main`. On a new repository, enable **GitHub Actions** in **Settings → Pages → Source**.

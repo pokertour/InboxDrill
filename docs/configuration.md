@@ -1,99 +1,109 @@
-# Configuration d’InboxDrill
+# InboxDrill configuration
 
-[Retour au README](../README.md)
+[Back to the README](../README.md)
 
-## Déploiement
+<a name="déploiement"></a>
 
-Le [démarrage rapide](../README.md#démarrage-rapide) installe les trois services Docker Compose. `init` applique les migrations et crée le premier administrateur au besoin. `web` sert l’application, et `worker` traite la file d’envoi dans la même base.
+## Deployment
 
-| Variable ou ressource | Configuration |
+The [quick start](../README.md#quick-start) runs three Docker Compose services. `init` runs migrations and creates the first administrator as needed. `web` serves the application. `worker` processes the delivery queue using the same database.
+
+| Setting or resource | Configuration |
 | --- | --- |
-| `APP_URL` | Adresse publique exacte de l’instance. Utilisez HTTPS derrière un proxy inverse en production. |
-| `APP_KEY` | Clé unique en base64, à conserver lors des mises à jour et des restaurations. |
-| `INBOX_ADMIN_EMAIL` | Adresse du premier administrateur, lue lors de l’initialisation. Réservez l’accès aux logs du service `init` aux opérateurs. |
-| `SESSION_SECURE_COOKIE` | Laissez `true` en production. Utilisez `false` pour un essai en HTTP local. |
-| `INBOXDRILL_BIND` | Adresse et port hôtes, par défaut `127.0.0.1:8080`. |
-| `inboxdrill-data` | Volume SQLite qui contient les données, les sessions et la file d’envoi. Sauvegardez la base et `APP_KEY`. |
+| `APP_URL` | The exact public address of the instance. Use HTTPS through a reverse proxy in production. |
+| `APP_KEY` | A unique base64 key. Keep it across upgrades and restores. |
+| `INBOX_ADMIN_EMAIL` | The first administrator’s email address, read at initialization. Restrict access to the `init` service logs to operators. |
+| `SESSION_SECURE_COOKIE` | Keep it set to `true` in production. Use `false` for a local HTTP trial. |
+| `INBOXDRILL_BIND` | Host address and port. The default is `127.0.0.1:8080`. |
+| `inboxdrill-data` | SQLite volume containing data, sessions, and the delivery queue. Back up the database and `APP_KEY`. |
 
-Pour utiliser PostgreSQL, renseignez `DB_CONNECTION=pgsql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` et `DB_PASSWORD` pour une instance PostgreSQL accessible depuis les conteneurs.
+For PostgreSQL, set `DB_CONNECTION=pgsql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD` to a PostgreSQL instance the containers can reach.
 
-GitHub Actions vérifie les tests et le démarrage Docker avant de publier `ghcr.io/pokertour/inboxdrill`. Les commits de `main` alimentent `latest` et les tags `vX.Y.Z` produisent `X.Y.Z`. Avec une image privée, authentifiez le serveur auprès de GHCR avec un accès en lecture. Sélectionnez une version avec `INBOXDRILL_IMAGE`.
+GitHub Actions runs the tests and checks Docker startup before publishing `ghcr.io/pokertour/inboxdrill`. Commits on `main` update the `latest` tag. Git tags such as `vX.Y.Z` produce image tags such as `X.Y.Z`. For a private image, authenticate the deployment host to GHCR with read access. Use `INBOXDRILL_IMAGE` to pin an image version.
 
-Pour mettre à jour une installation existante, actualisez votre checkout, sauvegardez la base, puis tirez l’image et relancez Compose avec le même fichier `.env`.
+To upgrade an existing installation, update your checkout, back up the database, pull the image, and restart Compose with the same `.env` file.
 
 ```sh
 docker compose pull
 docker compose up -d --wait
 ```
 
-Pour démarrer une image compilée localement, utilisez le même fichier d’environnement.
+To run a locally built image, use the same environment file.
 
 ```sh
 docker build -t inboxdrill:local .
 INBOXDRILL_IMAGE=inboxdrill:local docker compose up -d --wait
 ```
 
-## SSO Microsoft Entra ID ou OpenID Connect
+<a name="sso-microsoft-entra-id-ou-openid-connect"></a>
 
-Depuis **Utilisateurs**, **Groupes** ou **Gérer les formations**, ouvrez le **Guide Microsoft Entra**. Il affiche l’URI de redirection calculée à partir de `APP_URL` et détaille les inscriptions pour le SSO et l’annuaire.
+## Microsoft Entra ID or OpenID Connect SSO
 
-- **Entra ID** — Créez une inscription Web mono-tenant. Enregistrez l’URI `https://votre-domaine/sso/microsoft/callback`. Configurez `MICROSOFT_SSO_TENANT` avec le GUID du tenant, `MICROSOFT_SSO_CLIENT_ID` et `MICROSOFT_SSO_CLIENT_SECRET`.
-- **Autre fournisseur OIDC** — Créez un client confidentiel avec le flux Authorization Code, PKCE S256 et des jetons d’identité RS256. Enregistrez `https://votre-domaine/sso/oidc/callback`, puis renseignez `OIDC_ISSUER`, `OIDC_CLIENT_ID` et `OIDC_CLIENT_SECRET`. L’issuer doit correspondre exactement à celui publié par le fournisseur.
+Open **Microsoft Entra guide** from **Users**, **Groups**, or **Manage training** in the admin workspace. It shows the redirect URI generated from `APP_URL` and walks through the app registrations for SSO and directory import.
 
-Connectez-vous d’abord localement et associez l’identité dans **Mon compte**. Les connexions suivantes reconnaissent le couple fournisseur et identité OIDC. Les rôles sont gérés dans InboxDrill.
+- **Entra ID** — Create a single-tenant web app registration. Register `https://your-domain/sso/microsoft/callback`. Set `MICROSOFT_SSO_TENANT` to the tenant GUID and fill in `MICROSOFT_SSO_CLIENT_ID` and `MICROSOFT_SSO_CLIENT_SECRET`.
+- **Other OIDC providers** — Create a confidential client using the authorization code flow, PKCE S256, and RS256 identity tokens. Register `https://your-domain/sso/oidc/callback` and set `OIDC_ISSUER`, `OIDC_CLIENT_ID`, and `OIDC_CLIENT_SECRET`. The issuer must match the provider’s published value exactly.
 
-## Import CSV et Microsoft Entra
+Sign in locally first and link your identity under **My account**. Subsequent sign-ins recognize the provider and OIDC identity pair. Manage roles in InboxDrill.
+
+<a name="import-csv-et-microsoft-entra"></a>
+
+## CSV and Microsoft Entra import
 
 ### CSV
 
-Dans **Utilisateurs → Importer des comptes**, choisissez un fichier UTF-8 contenant les en-têtes `name,email` ou `name;email`. L’import accepte jusqu’à 500 lignes et peut ajouter les comptes au groupe sélectionné. Les rôles et mots de passe existants sont conservés.
+In **Users → Import accounts**, choose a UTF-8 file with `name,email` or `name;email` headers. An import supports up to 500 rows and can add the accounts to a selected group. Existing roles and passwords are preserved.
 
 ```csv
 name,email
-Équipe exemple,apprenant@example.test
+Example learner,learner@example.test
 ```
 
 ### Microsoft Entra
 
-1. Créez une inscription d’application dédiée à l’annuaire.
-2. Dans Microsoft Graph, ajoutez l’autorisation **Application** `User.Read.All` et, pour synchroniser les groupes, `GroupMember.Read.All`. Faites accorder le consentement administrateur du tenant.
-3. Configurez `ENTRA_DIRECTORY_TENANT_ID`, `ENTRA_DIRECTORY_CLIENT_ID` et `ENTRA_DIRECTORY_CLIENT_SECRET`. Appliquez cette configuration sur le serveur.
-4. Pour importer un groupe, enregistrez son ID objet sur un groupe InboxDrill et choisissez **Synchroniser**. L’import global est accessible depuis **Importer des comptes**.
+1. Create a dedicated app registration for directory access.
+2. Add the Microsoft Graph **application** permission `User.Read.All`. Add `GroupMember.Read.All` if you will synchronize groups. Have a tenant administrator grant consent.
+3. Set `ENTRA_DIRECTORY_TENANT_ID`, `ENTRA_DIRECTORY_CLIENT_ID`, and `ENTRA_DIRECTORY_CLIENT_SECRET`. Apply the settings on the server.
+4. To import a group, save its Entra object ID on an InboxDrill group and choose **Synchronize**. For a directory-wide import, use **Import accounts**.
 
-L’annuaire retient les comptes membres actifs, jusqu’à 500 par opération. La synchronisation concerne les membres utilisateurs directs et conserve les appartenances ajoutées manuellement.
+The directory import includes active member accounts, up to 500 per operation. Group synchronization imports direct user members and keeps memberships added manually.
 
-Depuis la fiche d’un compte importé, générez un mot de passe temporaire et transmettez-le par un canal sécurisé. À sa première connexion, l’utilisateur le remplace et peut ensuite associer son compte SSO.
+For an imported account, generate a temporary password from the user record and share it through a secure channel. The user changes it at first sign-in and can then link their SSO account.
 
-## Canaux d’envoi
+<a name="canaux-denvoi"></a>
 
-Les trois usages d’Entra sont indépendants. L’annuaire, le SSO et l’envoi Graph utilisent leurs propres inscriptions d’application.
+## Delivery channels
+
+Use separate Entra app registrations for directory access, SSO, and Graph delivery.
 
 ### SMTP
 
-Renseignez `INBOX_SMTP_ENABLED=true`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS` et `MAIL_FROM_NAME`. Pour STARTTLS, configurez `MAIL_SCHEME=smtp` et, en production, `MAIL_REQUIRE_TLS=true`. Pour TLS implicite, utilisez `MAIL_SCHEME=smtps` avec le port indiqué par le fournisseur.
+Set `INBOX_SMTP_ENABLED=true`, then fill in `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`, and `MAIL_FROM_NAME`. For STARTTLS, use `MAIL_SCHEME=smtp` and keep `MAIL_REQUIRE_TLS=true` in production. For implicit TLS, use `MAIL_SCHEME=smtps` with your provider’s port.
 
-### Microsoft Graph et Exchange Online
+### Microsoft Graph and Exchange Online
 
-Créez une inscription Entra dédiée à l’envoi et une boîte aux lettres Exchange Online dédiée. Indiquez `GRAPH_TENANT_ID`, `GRAPH_CLIENT_ID`, `GRAPH_CLIENT_SECRET` et l’adresse de la boîte dans `GRAPH_SENDER`. InboxDrill obtient un jeton applicatif et utilise `POST /users/{sender}/sendMail`.
+Create a dedicated Entra app registration for sending and a dedicated Exchange Online mailbox. Set `GRAPH_TENANT_ID`, `GRAPH_CLIENT_ID`, `GRAPH_CLIENT_SECRET`, and the mailbox address in `GRAPH_SENDER`. InboxDrill obtains an application token and calls `POST /users/{sender}/sendMail`.
 
-Enregistrez le principal de service dans Exchange avec l’ID d’objet du **principal de service de l’application d’entreprise**. Dans **RBAC for Applications**, attribuez le rôle **Application Mail.Send** avec une portée limitée à la boîte dédiée. Vérifiez cette portée avec `Test-ServicePrincipalAuthorization`. Les autorisations Entra tenant-wide de type `Mail.Send` s’ajoutent à celles d’Exchange. [Documentation RBAC for Applications](https://learn.microsoft.com/exchange/permissions-exo/application-rbac)
+Register the service principal in Exchange using the object ID of the **enterprise application’s service principal**. Under **RBAC for Applications**, assign **Application Mail.Send** with a scope limited to the dedicated mailbox. Verify the scope with `Test-ServicePrincipalAuthorization`. Tenant-wide Entra `Mail.Send` grants are additive with Exchange permissions. [RBAC for Applications documentation](https://learn.microsoft.com/exchange/permissions-exo/application-rbac)
 
-### Domaine d’expédition et vérification
+### Sending domain and verification
 
-Choisissez une boîte dédiée sur un domaine d’entreprise vérifié. Avec Graph, l’identité est `GRAPH_SENDER`. Avec SMTP, l’identité est l’adresse approuvée par le relais dans `MAIL_FROM_ADDRESS`.
+Use a dedicated mailbox on a verified company domain. With Graph, the sender is `GRAPH_SENDER`. With SMTP, set `MAIL_FROM_ADDRESS` to an address authorized by the relay.
 
-Publiez les enregistrements SPF et DKIM prescrits par le service d’envoi. Configurez DMARC pour le domaine visible dans le champ **De** et vérifiez l’alignement d’au moins un résultat SPF ou DKIM valide. Appliquez la configuration prévue par votre service si vous utilisez un sous-domaine. [Authentification du courrier Microsoft 365](https://learn.microsoft.com/defender-office-365/email-authentication-about)
+Publish the SPF and DKIM records specified by your sending service. Configure DMARC for the domain shown in the **From** header and verify alignment for at least one passing SPF or DKIM result. Follow your provider’s domain configuration if you use a subdomain. [Microsoft 365 email authentication](https://learn.microsoft.com/defender-office-365/email-authentication-about)
 
-Envoyez une invitation à une boîte pilote et vérifiez ses en-têtes et l’emplacement du message. Le statut **Accepté par le canal** signifie que Graph ou SMTP a pris en charge l’envoi. Le placement final dépend des règles et filtres de la boîte destinataire. [Suivi des messages Exchange Online](https://learn.microsoft.com/exchange/monitoring/trace-an-email-message/message-trace-modern-eac)
+Send a clearly labeled invitation to a pilot mailbox, then inspect the message headers and folder placement. **Accepted by channel** means Graph or SMTP accepted the send request. The final folder depends on the recipient’s mail filters and rules. [Exchange Online message trace](https://learn.microsoft.com/exchange/monitoring/trace-an-email-message/message-trace-modern-eac)
 
-## Modèles et génération assistée
+<a name="modèles-et-génération-assistée"></a>
 
-Les modèles comportent un nom, un objet et un corps en texte brut. Pour générer un brouillon, configurez `OPENAI_API_KEY` et, si nécessaire, `OPENAI_MODEL`. L’éditeur envoie à OpenAI les consignes saisies dans le champ IA et la langue choisie. Relisez le brouillon avant de l’enregistrer.
+## Templates and assisted drafting
 
-Une campagne de courriel copie son modèle. Elle accepte jusqu’à 500 adresses uniques et démarre après confirmation. Les statuts sont disponibles par destinataire, y compris les résultats incertains à vérifier avant un nouvel envoi.
+Templates have a name, subject, and plain-text body. To generate a draft, configure `OPENAI_API_KEY` and, if needed, `OPENAI_MODEL`. The editor sends the instructions entered in the AI field and the selected language to OpenAI. Review the draft before saving it.
 
-## Formations et invitations
+An email campaign copies its template. It supports up to 500 unique addresses and requires confirmation before sending. Delivery status is available for each recipient. Review uncertain results before resending.
 
-Une campagne pédagogique conserve une copie de l’exercice et des groupes ciblés. Une personne présente dans plusieurs groupes reçoit une seule attribution. Les rapports indiquent les attributions, ouvertures d’exercices, validations et bonnes réponses. La validation conserve sa date et le résultat du quiz.
+## Training and invitations
 
-Depuis le détail d’une campagne de formation, envoyez une invitation par SMTP ou Graph. Le message utilise `APP_URL` pour orienter les participants vers **Mes formations**.
+A training campaign stores a copy of the exercise and the targeted groups. Each learner receives one assignment even when they belong to multiple targeted groups. Reports show assignments, exercises opened, answers submitted, and correct answers. Submission records the date and the quiz result.
+
+Use the training campaign details to send an invitation through SMTP or Graph. The message uses `APP_URL` to direct participants to **My training**.
