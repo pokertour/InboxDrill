@@ -25,6 +25,7 @@ class AppServiceProvider extends ServiceProvider
             URL::forceScheme('https');
         }
 
+        Gate::define('view-workspace', fn (User $user) => $user->active && ! $user->must_change_password && $user->role !== Role::Learner);
         Gate::define('edit-workspace', fn (User $user) => $user->active && ! $user->must_change_password && $user->role->canEdit());
         Gate::define('manage-users', fn (User $user) => $user->active && ! $user->must_change_password && $user->role === Role::Admin);
 

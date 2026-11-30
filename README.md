@@ -76,3 +76,23 @@ npm run build
 php artisan test
 vendor/bin/pint --test
 ```
+
+## Formations de sensibilisation
+
+L’espace **Mes formations** affiche les exercices attribués, les exercices terminés et les bonnes réponses de la personne connectée. Le rôle **Apprenant** donne accès à cet espace et au compte personnel. Les rôles existants Lecteur, Éditeur et Administrateur conservent leurs accès à l’espace de travail.
+
+Les administrateurs disposent de douze modules FR/EN couvrant Microsoft 365, Google Workspace, GitHub, GitLab, les demandes MFA inattendues et les codes QR. Dans **Gérer les formations**, ils peuvent créer un scénario, trois réponses et un corrigé, puis l’attribuer à un ou plusieurs groupes. La campagne conserve une copie de l’exercice et des appartenances ciblées. Un compte présent dans plusieurs groupes reçoit une seule attribution.
+
+Les rapports présentent les attributions, exercices commencés et terminés, et bonnes réponses par campagne, formation, groupe et utilisateur. Une ouverture apparaît lorsqu’une personne connectée choisit d’ouvrir son exercice. La validation enregistre la date et le résultat du quiz.
+
+Depuis le détail d’une campagne de formation, l’administrateur peut envoyer une invitation explicite via SMTP ou Graph. Le message utilise l’URL configurée dans `APP_URL` et dirige vers l’espace authentifié **Mes formations**.
+
+### Import CSV et Microsoft Entra
+
+Dans **Utilisateurs → Importer des comptes**, choisissez un CSV UTF-8 contenant les en-têtes `name,email` ou `name;email`. L’import accepte jusqu’à 500 lignes et peut ajouter les comptes au groupe local sélectionné. Il conserve les rôles et les mots de passe des comptes existants.
+
+Pour Microsoft Entra, configurez une inscription d’application dédiée avec les permissions **Application** `User.Read.All` et, pour la synchronisation des groupes, `GroupMember.Read.All`. Accordez le consentement administrateur du tenant si nécessaire. Renseignez `ENTRA_DIRECTORY_TENANT_ID`, `ENTRA_DIRECTORY_CLIENT_ID` et `ENTRA_DIRECTORY_CLIENT_SECRET`. Ces paramètres sont indépendants du SSO et du canal Graph d’envoi.
+
+L’import Entra retient les comptes membres actifs et accepte jusqu’à 500 comptes par import. Pour limiter le périmètre, associez l’ID objet d’un groupe Entra à un groupe InboxDrill dans **Groupes**, puis lancez **Synchroniser**. InboxDrill reprend les membres utilisateurs directs et conserve les appartenances ajoutées manuellement.
+
+L’administrateur peut générer un mot de passe temporaire depuis la fiche d’un compte importé et le transmettre par un canal sécurisé. L’utilisateur le remplace à sa première connexion. Il peut ensuite associer son identité SSO dans **Mon compte**.

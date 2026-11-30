@@ -1,14 +1,19 @@
 <?php
 
 use App\Http\Controllers\SsoController;
+use App\Http\Middleware\RedirectLearner;
 use App\Http\Middleware\RequireActiveAccount;
 use App\Http\Middleware\RequirePasswordChange;
 use App\Livewire\AccountPage;
 use App\Livewire\CampaignsPage;
 use App\Livewire\DashboardPage;
+use App\Livewire\GroupsPage;
 use App\Livewire\LoginPage;
+use App\Livewire\ManageTrainingPage;
 use App\Livewire\PasswordPage;
 use App\Livewire\TemplatesPage;
+use App\Livewire\TrainingPage;
+use App\Livewire\TrainingReportPage;
 use App\Livewire\UsersPage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -39,9 +44,13 @@ Route::middleware(['auth', RequireActiveAccount::class])->group(function () {
     Route::livewire('/password/change', PasswordPage::class)->name('password.change');
 
     Route::middleware(RequirePasswordChange::class)->group(function () {
-        Route::livewire('/', DashboardPage::class)->name('dashboard');
-        Route::livewire('/templates', TemplatesPage::class)->name('templates');
-        Route::livewire('/campaigns', CampaignsPage::class)->name('campaigns');
+        Route::livewire('/', DashboardPage::class)->middleware(RedirectLearner::class)->name('dashboard');
+        Route::livewire('/templates', TemplatesPage::class)->middleware('can:view-workspace')->name('templates');
+        Route::livewire('/campaigns', CampaignsPage::class)->middleware('can:view-workspace')->name('campaigns');
+        Route::livewire('/training', TrainingPage::class)->name('training');
+        Route::livewire('/admin/training', ManageTrainingPage::class)->middleware('can:manage-users')->name('training.manage');
+        Route::livewire('/admin/training/reports', TrainingReportPage::class)->middleware('can:manage-users')->name('training.reports');
+        Route::livewire('/admin/groups', GroupsPage::class)->middleware('can:manage-users')->name('groups');
         Route::livewire('/account', AccountPage::class)->name('account');
         Route::livewire('/users', UsersPage::class)->middleware('can:manage-users')->name('users');
         Route::post('/sso/{provider}/link', [SsoController::class, 'link'])

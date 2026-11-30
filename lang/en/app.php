@@ -28,6 +28,7 @@ return [
     'role' => 'Role',
     'role_admin' => 'Administrator',
     'role_editor' => 'Editor',
+    'role_learner' => 'Learner',
     'role_viewer' => 'Viewer',
     'logout' => 'Sign out',
     'login' => 'Sign in',

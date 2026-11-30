@@ -6,6 +6,7 @@ use App\Models\Campaign;
 use App\Models\CampaignRecipient;
 use App\Models\MessageTemplate;
 use App\Services\CampaignDelivery;
+use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
@@ -14,6 +15,8 @@ class DashboardPage extends Component
 {
     public function render(CampaignDelivery $delivery)
     {
+        Gate::authorize('view-workspace');
+
         return view('livewire.dashboard-page', [
             'campaignCount' => Campaign::count(),
             'templateCount' => MessageTemplate::count(),

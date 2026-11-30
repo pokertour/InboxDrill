@@ -123,6 +123,8 @@ class TemplatesPage extends Component
 
     public function render(TemplateAssistant $assistant)
     {
+        Gate::authorize('view-workspace');
+
         return view('livewire.templates-page', [
             'templates' => MessageTemplate::latest('id')->paginate(12),
             'aiEnabled' => $assistant->enabled(),

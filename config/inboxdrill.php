@@ -25,6 +25,12 @@ return [
         'sender' => env('GRAPH_SENDER'),
     ],
 
+    'directory' => [
+        'tenant' => env('ENTRA_DIRECTORY_TENANT_ID'),
+        'client_id' => env('ENTRA_DIRECTORY_CLIENT_ID'),
+        'secret' => env('ENTRA_DIRECTORY_CLIENT_SECRET'),
+    ],
+
     'ai' => [
         'key' => env('OPENAI_API_KEY'),
         'model' => env('OPENAI_MODEL', 'gpt-4.1-mini'),

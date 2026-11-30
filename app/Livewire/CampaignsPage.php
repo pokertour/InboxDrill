@@ -201,6 +201,8 @@ class CampaignsPage extends Component
 
     public function render(CampaignDelivery $delivery)
     {
+        Gate::authorize('view-workspace');
+
         return view('livewire.campaigns-page', [
             'campaigns' => Campaign::withCount('recipients')->latest('id')->paginate(12),
             'record' => $this->selected ? Campaign::with('recipients')->findOrFail($this->selected) : null,
